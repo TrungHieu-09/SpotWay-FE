@@ -14,6 +14,7 @@ import { useAuthStore } from '../../auth/store'
 import type { AdminUser, AssignableRole } from '../../types/admin'
 import type { Role } from '../../types/auth'
 import './AdminPages.css'
+import { ModalPortal } from '../../components/ui/ModalPortal'
 
 const roleLabels: Record<Role, string> = {
   admin: 'Quản trị viên',
@@ -777,7 +778,7 @@ export function AdminAccountsPage() {
 
       {/* ── Custom Spatial Glass Create Account Modal ── */}
       {createOpen && (
-        <div
+        <ModalPortal><div
           className="adm-modal-overlay"
           onClick={(e) => {
             if (e.target === e.currentTarget && !creating) {
@@ -1066,7 +1067,7 @@ export function AdminAccountsPage() {
               </div>
             </form>
           </div>
-        </div>
+        </div></ModalPortal>
       )}
     </main>
   )

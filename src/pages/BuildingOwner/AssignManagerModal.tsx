@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { App as AntApp } from 'antd'
 import { assignManagerByEmail, createAndAssignManager } from '../../api/buildings'
 import './OwnerStaffPage.css'
+import { ModalPortal } from '../../components/ui/ModalPortal'
 
 function generatePassword() {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz'
@@ -74,7 +75,7 @@ export function AssignManagerModal({
   }
 
   return (
-    <div
+    <ModalPortal><div
       className="swm-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget && !submitting) {
@@ -270,6 +271,6 @@ export function AssignManagerModal({
           </div>
         </form>
       </div>
-    </div>
+    </div></ModalPortal>
   )
 }

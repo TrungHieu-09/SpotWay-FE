@@ -17,6 +17,7 @@ import {
 import type { TenantOverview } from '../../types/auth'
 import '../Admin/AdminPages.css'
 import '../Admin/ContractsPage.css'
+import { ModalPortal } from '../../components/ui/ModalPortal'
 
 export function OwnerContractsPage() {
   const { message } = AntApp.useApp()
@@ -634,7 +635,7 @@ export function OwnerContractsPage() {
 
       {/* ── Dialog: yêu cầu gia hạn gửi Quản trị viên ── */}
       {renewOpen && (
-        <div
+        <ModalPortal><div
           className="adm-modal-overlay"
           onClick={() => !sendingRenew && setRenewOpen(false)}
           role="presentation"
@@ -750,12 +751,12 @@ export function OwnerContractsPage() {
               </div>
             </form>
           </div>
-        </div>
+        </div></ModalPortal>
       )}
 
       {/* ── Dialog: chọn một trong các hợp đồng đã ký ── */}
       {historyModalOpen && (
-        <div className="adm-modal-overlay" onClick={() => setHistoryModalOpen(false)} role="presentation">
+        <ModalPortal><div className="adm-modal-overlay" onClick={() => setHistoryModalOpen(false)} role="presentation">
           <div className="adm-modal-card" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
             <div className="adm-modal-card__topline" />
             <div className="adm-modal-card__head">
@@ -813,7 +814,7 @@ export function OwnerContractsPage() {
               })}
             </div>
           </div>
-        </div>
+        </div></ModalPortal>
       )}
     </div>
   )

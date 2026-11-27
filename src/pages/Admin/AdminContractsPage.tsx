@@ -29,6 +29,7 @@ import {
 } from '../../types/contract'
 import './AdminPages.css'
 import './ContractsPage.css'
+import { ModalPortal } from '../../components/ui/ModalPortal'
 
 interface ScanPageFileItem {
   id: string
@@ -1070,7 +1071,7 @@ export function AdminContractsPage() {
 
       {/* ── Focused High-End 2-Column Glassmorphism Upload & Create Contract Modal ── */}
       {modalOpen && (
-        <div
+        <ModalPortal><div
           className="adm-modal-overlay"
           onClick={() => !saving && setModalOpen(false)}
           role="presentation"
@@ -1486,12 +1487,12 @@ export function AdminContractsPage() {
               </div>
             </form>
           </div>
-        </div>
+        </div></ModalPortal>
       )}
 
       {/* ── Kết thúc sớm: dừng dịch vụ từ một ngày, giữ lại hồ sơ và lý do ── */}
       {terminateTarget && (
-        <div className="adm-modal-overlay" onClick={() => !terminating && setTerminateTarget(null)} role="presentation">
+        <ModalPortal><div className="adm-modal-overlay" onClick={() => !terminating && setTerminateTarget(null)} role="presentation">
           <div className="adm-modal-card" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
             <div className="adm-modal-card__topline" />
             <div className="adm-modal-card__head">
@@ -1579,12 +1580,12 @@ export function AdminContractsPage() {
               </div>
             </form>
           </div>
-        </div>
+        </div></ModalPortal>
       )}
 
       {/* ── Gia hạn: Admin chọn ngày kết thúc mới đã thống nhất với Chủ tòa nhà ── */}
       {renewTarget && (
-        <div
+        <ModalPortal><div
           className="adm-modal-overlay"
           onClick={() => !renewing && setRenewTarget(null)}
           role="presentation"
@@ -1701,7 +1702,7 @@ export function AdminContractsPage() {
               </div>
             </form>
           </div>
-        </div>
+        </div></ModalPortal>
       )}
     </div>
   )

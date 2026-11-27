@@ -16,6 +16,7 @@ import type { Building } from '../../types/building'
 import { StatCard, StatusPill } from '../../components/ui'
 import './BuildingListPage.css'
 import './OwnerStaffPage.css'
+import { ModalPortal } from '../../components/ui/ModalPortal'
 
 export function BuildingListPage() {
   const [isCreateOpen, setIsCreateOpen] = useState(false)
@@ -173,7 +174,7 @@ export function BuildingListPage() {
 
       {/* ── Custom Spatial Glass Edit Building Modal ── */}
       {editingBuilding && (
-        <div
+        <ModalPortal><div
           className="swm-overlay"
           onClick={(e) => {
             if (e.target === e.currentTarget && !isSaving) {
@@ -292,7 +293,7 @@ export function BuildingListPage() {
               </div>
             </form>
           </div>
-        </div>
+        </div></ModalPortal>
       )}
     </main>
   )
