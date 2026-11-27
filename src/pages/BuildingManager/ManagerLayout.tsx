@@ -150,7 +150,7 @@ export function ManagerLayout() {
                       {
                         key: 'shops',
                         label: 'Gian hàng & khuyến mãi',
-                        children: <ShopPromotionsPanel buildingId={buildingId} readOnly={isReadOnly} />,
+                        children: <ShopPromotionsPanel buildingId={buildingId} readOnly={isReadOnly} active={activeTab === 'shops'} />,
                       },
                       {
                         key: 'activity',

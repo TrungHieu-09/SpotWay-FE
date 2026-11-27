@@ -4,6 +4,7 @@ import { DeleteOutlined, GiftOutlined, PlusOutlined, ShopOutlined } from '@ant-d
 import dayjs, { type Dayjs } from 'dayjs'
 import { useFloorStore } from '../../store/useFloorStore'
 import { useGraphStore } from '../../store/useGraphStore'
+import { usePoiStore } from '../../store/usePoiStore'
 import { useLoadFloorData } from '../../hooks/useLoadFloorData'
 import { AppSelect as Select } from '../../components/ui/AppSelect'
 import { createStore, deleteStore, getStoresByFloor, updateStore } from '../../api/stores'
@@ -22,7 +23,7 @@ type PromoForm = { title: string; description?: string; dates: [Dayjs, Dayjs] }
  * Gian hàng và khuyến mãi của tầng đang chọn. Chủ gian hàng đăng ký với Manager của tòa;
  * Manager nhập ở đây và khách của đúng tòa này thấy trên điện thoại.
  */
-export function ShopPromotionsPanel({ buildingId, readOnly = false }: { buildingId: string; readOnly?: boolean }) {
+export function ShopPromotionsPanel({ buildingId, readOnly = false, active }: { buildingId: string; readOnly?: boolean; active: boolean }) {
   const floor = useFloorStore((state) => state.selectedFloor)
   const nodes: GraphNode[] = useGraphStore((state) => (floor ? state.nodesByFloor[floor.id] : undefined)) ?? NO_NODES
   useLoadFloorData(floor ? [floor] : [])
@@ -54,8 +55,12 @@ export function ShopPromotionsPanel({ buildingId, readOnly = false }: { building
 
   useEffect(() => {
     setPromoStore(null)
-    void loadStores()
-  }, [loadStores, buildingId])
+    if (active) {
+      let cancelled = false
+      void usePoiStore.getState().flush().then(() => { if (!cancelled) void loadStores() })
+      return () => { cancelled = true }
+    }
+  }, [loadStores, buildingId, active])
 
   const nodeOptions = useMemo(
     () => nodes.map((node) => ({ value: node.id, label: node.name?.trim() || `${node.type} · ${node.id.slice(0, 6)}` })),
@@ -82,6 +87,7 @@ export function ShopPromotionsPanel({ buildingId, readOnly = false }: { building
       }
       setStoreModal(null)
       await loadStores()
+      if (floor) await usePoiStore.getState().loadFloorPois(floor.id, { width: floor.mapWidth, height: floor.mapHeight })
     } catch (error) {
       message.error((error as Error).message)
     } finally {
