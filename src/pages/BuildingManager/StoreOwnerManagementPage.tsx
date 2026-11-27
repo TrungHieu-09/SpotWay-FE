@@ -11,6 +11,7 @@ import {
 } from '../../api/storeOwners'
 import type { User } from '../../types/auth'
 import '../BuildingOwner/OwnerStaffPage.css'
+import { ModalPortal } from '../../components/ui/ModalPortal'
 
 export function StoreOwnerManagementPage() {
   const [users, setUsers] = useState<StoreOwnerSummary[]>([])
@@ -160,7 +161,7 @@ export function StoreOwnerManagementPage() {
       </Card>
 
       {open && (
-        <div
+        <ModalPortal><div
           className="swm-overlay"
           onClick={(e) => {
             if (e.target === e.currentTarget && !submitting) {
@@ -265,7 +266,7 @@ export function StoreOwnerManagementPage() {
               </div>
             </form>
           </div>
-        </div>
+        </div></ModalPortal>
       )}
     </main>
   )

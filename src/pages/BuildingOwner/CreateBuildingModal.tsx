@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { App as AntApp } from 'antd'
 import { useBuildingStore } from '../../store/useBuildingStore'
 import './OwnerStaffPage.css'
+import { ModalPortal } from '../../components/ui/ModalPortal'
 
 const MAX_PLAN_IMAGE_SIZE = 5 * 1024 * 1024
 
@@ -106,7 +107,7 @@ export function CreateBuildingModal({ open, onClose }: CreateBuildingModalProps)
   if (!open) return null
 
   return (
-    <div
+    <ModalPortal><div
       className="swm-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget && !isSubmitting) {
@@ -313,6 +314,6 @@ export function CreateBuildingModal({ open, onClose }: CreateBuildingModalProps)
           </div>
         </form>
       </div>
-    </div>
+    </div></ModalPortal>
   )
 }

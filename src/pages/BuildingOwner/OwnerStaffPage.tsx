@@ -21,6 +21,7 @@ import type { Role, User } from '../../types/auth'
 import type { Area } from '../../types/area'
 import { GlassCard, StatusPill } from '../../components/ui'
 import './OwnerStaffPage.css'
+import { ModalPortal } from '../../components/ui/ModalPortal'
 
 function generatePassword() {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz'
@@ -375,7 +376,7 @@ export function OwnerStaffPage() {
 
       {/* ── Custom Spatial Glass Create Staff/Manager/StoreOwner Modal ── */}
       {open && (
-        <div
+        <ModalPortal><div
           className="swm-overlay"
           onClick={(e) => {
             if (e.target === e.currentTarget && !submitting) {
@@ -715,7 +716,7 @@ export function OwnerStaffPage() {
               </div>
             </form>
           </div>
-        </div>
+        </div></ModalPortal>
       )}
     </main>
   )
