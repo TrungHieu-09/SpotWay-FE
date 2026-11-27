@@ -50,15 +50,6 @@ const assignableRoleCards: Array<{
     iconBg: 'rgba(96,165,250, 0.16)',
     iconColor: '#60a5fa',
   },
-  {
-    role: 'store_owner',
-    title: 'Chủ gian hàng',
-    desc: 'Quản lý gian hàng, điểm thuê & ưu đãi',
-    icon: 'storefront',
-    activeClass: 'adm-role-card--active-store',
-    iconBg: 'rgba(129,140,248, 0.16)',
-    iconColor: '#818cf8',
-  },
 ]
 
 function generatePassword() {
@@ -157,7 +148,7 @@ export function AdminAccountsPage() {
     () => users.filter((u) => u.role === 'building_owner'),
     [users],
   )
-  const needsOwner = formRole === 'building_manager' || formRole === 'store_owner'
+  const needsOwner = formRole === 'building_manager'
 
   const roleCounts = useMemo(() => {
     return {
@@ -957,7 +948,7 @@ export function AdminAccountsPage() {
                         onClick={() => {
                           setFormRole(item.role)
                           if (
-                            (item.role === 'building_manager' || item.role === 'store_owner') &&
+                            item.role === 'building_manager' &&
                             !formOwnerId &&
                             owners.length > 0
                           ) {

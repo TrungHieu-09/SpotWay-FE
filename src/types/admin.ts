@@ -14,13 +14,13 @@ export type AdminOverview = {
 /** `tenantName` is the Building Owner an account belongs to (null for admins). */
 export type AdminUser = User & { tenantName: string | null }
 
-/** Roles an admin can hand out. */
-export type AssignableRole = Extract<Role, 'building_owner' | 'building_manager' | 'store_owner'>
+/** Roles an admin can hand out. Store owners are created by their Building Owner, not by the admin. */
+export type AssignableRole = Extract<Role, 'building_owner' | 'building_manager'>
 
 export type CreateAdminUserPayload = {
   email: string
   password: string
   role: AssignableRole
-  /** Required for building_manager / store_owner: the Building Owner they belong to. */
+  /** Required for building_manager: the Building Owner they belong to. */
   ownerId?: string
 }

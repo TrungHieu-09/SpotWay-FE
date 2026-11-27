@@ -8,7 +8,6 @@ import {
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
-  ShopOutlined,
   TeamOutlined,
   UserOutlined,
 } from '@ant-design/icons'
@@ -45,12 +44,6 @@ const NAV_ITEMS: NavItem[] = [
     icon: <TeamOutlined />,
     label: 'Quản lý khu vực',
     matchPrefixes: ['/owner/managers', '/owner/staff'],
-  },
-  {
-    path: '/owner/store-owners',
-    icon: <ShopOutlined />,
-    label: 'Chủ gian hàng',
-    matchPrefixes: ['/owner/store-owners'],
   },
   {
     path: '/owner/contracts',

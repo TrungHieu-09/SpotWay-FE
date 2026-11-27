@@ -373,13 +373,6 @@ export function OwnerDashboardPage() {
                   desc="Chỉ định và quản lý quyền hạn của đội ngũ vận hành"
                   color="cyan"
                 />
-                <QuickLink
-                  to="/owner/store-owners"
-                  icon={<ShopOutlined />}
-                  title="Quản lý gian hàng & dịch vụ"
-                  desc="Thiết lập vị trí gian hàng, kiosk và chương trình ưu đãi"
-                  color="fuchsia"
-                />
               </div>
             </GlassCard>
           </div>

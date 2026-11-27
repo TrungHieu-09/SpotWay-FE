@@ -451,27 +451,6 @@ export function OwnerStaffPage() {
                       </p>
                     </div>
                   </button>
-
-                  <button
-                    type="button"
-                    className={`swm-role-card ${formRole === 'store_owner' ? 'swm-role-card--cyan' : ''}`}
-                    onClick={() => setFormRole('store_owner')}
-                  >
-                    <div
-                      className="swm-role-card__icon"
-                      style={{ background: 'rgba(34, 211, 238, 0.16)', color: '#67e8f9' }}
-                    >
-                      <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
-                        storefront
-                      </span>
-                    </div>
-                    <div>
-                      <p className="swm-role-card__title">Chủ gian hàng</p>
-                      <p className="swm-role-card__desc">
-                        Quản lý thông tin gian hàng &amp; chương trình ưu đãi
-                      </p>
-                    </div>
-                  </button>
                 </div>
               </div>
 

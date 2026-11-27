@@ -72,11 +72,6 @@ const ManagerLayout = lazy(() =>
     default: module.ManagerLayout,
   })),
 )
-const StoreOwnerManagementPage = lazy(() =>
-  import('../pages/BuildingManager/StoreOwnerManagementPage').then((module) => ({
-    default: module.StoreOwnerManagementPage,
-  })),
-)
 
 // ── Guest ──
 const NavigationPage = lazy(() =>
@@ -152,7 +147,6 @@ export const router = createBrowserRouter([
           { path: 'owner/buildings/:buildingId/overview', element: lazyElement(<BuildingOverviewPage />) },
           { path: 'owner/staff', element: lazyElement(<OwnerStaffPage />) },
           { path: 'owner/managers', element: lazyElement(<OwnerStaffPage />) },
-          { path: 'owner/store-owners', element: lazyElement(<OwnerStaffPage />) },
           { path: 'owner/contracts', element: lazyElement(<OwnerContractsPage />) },
           { path: 'owner/profile', element: lazyElement(<ProfilePage embedded />) },
         ],
@@ -174,7 +168,6 @@ export const router = createBrowserRouter([
         element: <ProtectedRoute allowedRoles={['building_manager', 'building_owner']} />,
         children: [
           { path: 'manager', element: lazyElement(<ManagerLayout />) },
-          { path: 'manager/store-owners', element: lazyElement(<StoreOwnerManagementPage />) },
           { path: 'manager/navigation-test/:buildingId', element: lazyElement(<NavigationPage />) },
           { path: 'manager/profile', element: lazyElement(<ProfilePage embedded />) },
         ],

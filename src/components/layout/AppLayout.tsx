@@ -27,7 +27,6 @@ const ROLE_NAV_ITEMS: Record<string, HeaderNavItem[]> = {
   ],
   building_manager: [
     { path: '/manager', label: 'Không gian 2D', exact: true },
-    { path: '/manager/store-owners', label: 'Chủ gian hàng' },
     { path: '/manager/profile', label: 'Hồ sơ cá nhân' },
   ],
   store_owner: [
