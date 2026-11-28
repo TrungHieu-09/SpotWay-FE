@@ -55,7 +55,6 @@ export function AdminOverviewPage() {
       { key: 'building_manager', label: 'Quản lý tòa nhà', count: users.buildingManager, color: '#60a5fa' },
       { key: 'admin', label: 'Quản trị viên', count: users.admin, color: '#a78bfa' },
       { key: 'building_owner', label: 'Chủ tòa nhà', count: users.buildingOwner, color: '#22d3ee' },
-      { key: 'store_owner', label: 'Chủ gian hàng', count: users.storeOwner, color: '#818cf8' },
     ]
 
     const circumference = 2 * Math.PI * 38 // ~238.76
@@ -144,7 +143,7 @@ export function AdminOverviewPage() {
         </div>
       </div>
 
-      {/* ── Row of 5 Stat Cards ── */}
+      {/* ── Row of 4 Stat Cards ── */}
       {ownersWithoutContract ? (
         <div
           className="adm-glass-card"
@@ -237,31 +236,7 @@ export function AdminOverviewPage() {
           </div>
         </div>
 
-        {/* Card 4: Chủ gian hàng */}
-        <div
-          className="adm-glass-card adm-stat-card adm-stat-card--clickable"
-          onClick={() => navigate('/admin/accounts?role=store_owner')}
-        >
-          <div className="adm-stat-card__top">
-            <div>
-              <p className="adm-stat-card__label">Chủ gian hàng</p>
-              <h3 className="adm-stat-card__value">{users.storeOwner}</h3>
-            </div>
-            <div className="adm-stat-card__icon adm-stat-card__icon--indigo">
-              <span className="material-symbols-outlined">storefront</span>
-            </div>
-          </div>
-          <div className="adm-stat-card__bottom">
-            <span className="adm-stat-card__meta" style={{ color: '#818cf8' }}>
-              Kiosk &amp; Điểm thuê
-            </span>
-            <svg className="adm-stat-card__spark" width="60" height="22" fill="none" stroke="#fbbf24" viewBox="0 0 60 20">
-              <path d="M2,17 Q25,18 40,8 T58,3" fill="none" strokeLinecap="round" />
-            </svg>
-          </div>
-        </div>
-
-        {/* Card 5: Tòa nhà */}
+        {/* Card 4: Tòa nhà */}
         <div className="adm-glass-card adm-stat-card">
           <div className="adm-stat-card__top">
             <div>

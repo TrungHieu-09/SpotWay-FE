@@ -155,7 +155,6 @@ export function AdminAccountsPage() {
       total: users.length,
       building_owner: users.filter((u) => u.role === 'building_owner').length,
       building_manager: users.filter((u) => u.role === 'building_manager').length,
-      store_owner: users.filter((u) => u.role === 'store_owner').length,
       admin: users.filter((u) => u.role === 'admin').length,
     }
   }, [users])
@@ -418,28 +417,7 @@ export function AdminAccountsPage() {
           </div>
         </div>
 
-        {/* Card 4: Chủ gian hàng */}
-        <div
-          className={`adm-glass-card adm-stat-card adm-stat-card--clickable ${role === 'store_owner' ? 'adm-stat-card--selected' : ''}`}
-          onClick={() => setRole(role === 'store_owner' ? undefined : 'store_owner')}
-        >
-          <div className="adm-stat-card__top">
-            <div>
-              <p className="adm-stat-card__label">Chủ gian hàng</p>
-              <h3 className="adm-stat-card__value">{roleCounts.store_owner}</h3>
-            </div>
-            <div className="adm-stat-card__icon adm-stat-card__icon--indigo">
-              <span className="material-symbols-outlined">storefront</span>
-            </div>
-          </div>
-          <div className="adm-stat-card__bottom">
-            <span className="adm-stat-card__meta" style={{ color: '#818cf8' }}>
-              Điểm thuê &amp; Kiosk
-            </span>
-          </div>
-        </div>
-
-        {/* Card 5: Quản trị viên */}
+        {/* Card 4: Quản trị viên */}
         <div
           className={`adm-glass-card adm-stat-card adm-stat-card--clickable ${role === 'admin' ? 'adm-stat-card--selected' : ''}`}
           onClick={() => setRole(role === 'admin' ? undefined : 'admin')}
